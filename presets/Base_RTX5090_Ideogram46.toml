@@ -1,0 +1,126 @@
+model_id = "ideogram4.6"
+name = "Base_RTX5090_Ideogram46"
+data = "dataset"
+models = "models/ideogram4.6"
+cache = "cache"
+include = []
+size = 0
+rank = 32
+alpha = 32.0
+steps = 60
+epochs = true
+batch_size = 1
+accumulate = 1
+lr = 0.0001
+seed = 0
+save = 10
+repeats = 1
+save_epochs = true
+save_checkpoints = true
+prune_checkpoints = false
+keep_checkpoints = 2
+stage_final = false
+stage_every_save = false
+lora_every = 5
+lora_by_epoch = true
+optimizer = "adamw"
+lr_curve = "constant"
+warmup = 0
+lr_end_percent = 10
+lr_final = 5e-06
+shift = 1.0
+clip = 1.0
+beta1 = 0.9
+beta2 = 0.95
+eps = 1e-08
+decay = 0.0
+adapter = 3
+strength = 1.0
+blocks = [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+]
+projections = [
+    "attention_qkv",
+    "attention_o",
+    "feed_forward_w1",
+    "feed_forward_w2",
+    "feed_forward_w3",
+]
+recompute = true
+resume = ""
+stage_source = ""
+keep_optimizer = false
+atol = ""
+rtol = ""
+refresh = 0
+shift_curve = "constant"
+shift_final = 0.5
+shift_start_percent = 0
+shift_end_percent = 100
+shift_stages = [
+    [
+        25,
+        1.5,
+    ],
+    [
+        50,
+        1.0,
+    ],
+    [
+        75,
+        0.5,
+    ],
+]
+timestep_sampling = "dw_exp"
+logit_mean = 1.0
+logit_std = 1.0
+dw_shape = "bell"
+dw_peak = 0.5
+dw_left = 3.0
+dw_right = 3.0
+dw_uniform = 20.0
+dw_start = 1.0
+dw_height = 10.0
+dw_end = 2.0
+dw_center = 0.65
+caption_dropout = 0.1
+ema = true
+ema_decay = 0.999
+ema_cpu = true
+dit_file = "ideogram_4.6_bf16.safetensors"
+text_encoder_file = "qwen3vl_8b_bf16.safetensors"
+vae_file = "flux2-vae.safetensors"
+adapter_file = "ostris_ideogram46_training_adapter_v1.safetensors"

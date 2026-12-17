@@ -1,0 +1,19 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.ico binary
+*.png binary
+*.ttf binary
+/src/minimax_h3/assets/LICENSE -text whitespace=-blank-at-eol
+/src/trainer_app/brand/Manrope-LICENCIA-OFL.txt -text whitespace=-blank-at-eol
+/AGENTS.md export-ignore
+/docs/ export-ignore
+/profiles/ export-ignore
+/dataset/ export-ignore
+/datasets/ export-ignore
+/models/ export-ignore
+/cache/ export-ignore
+/runs/ export-ignore
+/output/ export-ignore
+/configs/ export-ignore
+/dist/ export-ignore

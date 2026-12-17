@@ -1,0 +1,111 @@
+model_id = "minimax_h3"
+name = "Base_RTX5090_H3_Ref2VA"
+mode = "ref2va"
+data = "dataset"
+models = "models/minimax_h3"
+cache = "cache/minimax_h3"
+include = []
+resume = ""
+refresh = 0
+ref_format = "convrot"
+adapter_strength = 1.0
+blocks = [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+]
+projections = [
+    "qkv",
+    "out",
+    "fc1",
+    "fc2",
+]
+rank = 32
+alpha = 32.0
+steps = 20
+epochs = true
+repeats = 1
+batch_size = 1
+accumulate = 1
+seed = 42
+save = 10
+save_epochs = true
+save_checkpoints = true
+keep_checkpoints = 2
+prune_checkpoints = false
+lora_every = 5
+lora_by_epoch = true
+optimizer = "adamw"
+lr = 0.0001
+lr_curve = "constant"
+warmup = 0
+lr_end_percent = 10
+lr_final = 5e-06
+beta1 = 0.9
+beta2 = 0.999
+eps = 1e-08
+decay = 0.0
+clip = 1.0
+shift = 12.0
+audio_shift = 3.0
+audio_weight = 1.0
+recompute = true
+stream = true
+gpus = 1
+transformer_ref_file = "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+text_encoder_file = "qwen3vl_32b_minimax_h3_int8_convrot.safetensors"
+vae_file = "minimax_h3_video_vae_fp16.safetensors"
+audio_vae_file = "minimax_h3_audio_vae_fp32.safetensors"
+adapter_v3_file = "minimax_h3_ref2va_training_adapter_v3.safetensors"
+transformer_ref_folder = "transformer_ref"
+transformer_folder = "transformer"
+text_encoder_folder = "text_encoder"
+vae_folder = "vae"
+audio_vae_folder = "audio_vae"

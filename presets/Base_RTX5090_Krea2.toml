@@ -1,0 +1,117 @@
+model_id = "krea2"
+name = "Base_RTX5090_Krea2"
+models = "models/models_krea2"
+dit_file = "krea2_raw_bf16.safetensors"
+text_encoder_file = "qwen3vl_4b_bf16.safetensors"
+vae_file = "qwen_image_vae.safetensors"
+data = "dataset"
+include = []
+cache = "cache/krea2"
+full = false
+gpus = 1
+stream = true
+ram_blocks = 8
+recompute = true
+rank = 32
+alpha = 32.0
+blocks = [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+]
+projections = [
+    "attn.wq",
+    "attn.wk",
+    "attn.wv",
+    "attn.wo",
+    "attn.gate",
+    "mlp.gate",
+    "mlp.up",
+    "mlp.down",
+]
+steps = 20
+epochs = true
+batch_size = 1
+accumulate = 1
+repeats = 1
+optimizer = "adamw"
+lr = 0.0001
+lr_curve = "constant"
+lr_final = 5e-06
+warmup = 0
+lr_end_percent = 10
+seed = 42
+beta1 = 0.9
+beta2 = 0.999
+eps = 1e-08
+decay = 0.0
+clip = 1.0
+shift = 1.0
+shift_curve = "constant"
+shift_final = 0.5
+shift_start_percent = 0
+shift_end_percent = 100
+shift_stages = [
+    [
+        25,
+        1.5,
+    ],
+    [
+        50,
+        1.0,
+    ],
+    [
+        75,
+        0.5,
+    ],
+]
+timestep_sampling = "logit_normal"
+logit_mean = 0.0
+logit_std = 1.0
+dw_shape = "peak"
+dw_peak = 0.5
+dw_left = 5.0
+dw_right = 5.0
+dw_uniform = 20.0
+dw_start = 1.0
+dw_height = 10.0
+dw_end = 1.0
+dw_center = 0.5
+caption_dropout = 0.0
+ema = true
+ema_decay = 0.999
+ema_cpu = true
+refresh = 0
+resume = ""
+save = 10
+save_epochs = true
+save_checkpoints = true
+prune_checkpoints = false
+keep_checkpoints = 2
+lora_every = 5
+lora_by_epoch = true

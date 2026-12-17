@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ideogram46-trainer"
+version = "0.1.0"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.10", "safetensors>=0.6", "Pillow>=11", "numpy>=1.26",
+    "tokenizers>=0.22,<0.24", "adv-optm==2.6.7",
+]
+
+[project.optional-dependencies]
+bnb = ["bitsandbytes==0.50.2"]
+h3 = [
+    "diffusers==0.43.0", "transformers==5.5.4", "accelerate>=1.12,<2",
+    "torchvision==0.25.0", "av>=16,<19", "einops>=0.8", "tomli-w>=1",
+]
+web = ["tornado>=6.5.2,<7", "tomli-w>=1"]
+gui = ["PySide6-Essentials>=6.8,<6.11", "tomli-w>=1"]
+
+[project.scripts]
+diffusionwave = "trainer_app.server:main"
+minimax-h3 = "minimax_h3.worker:main"
+krea2 = "krea2.worker:main"
+ideogram46 = "ideogram46_trainer.cli:main"
+ideogram46-prepare = "ideogram46_trainer.prepare:main"
+ideogram46-verify = "ideogram46_trainer.verify:main"
+
+[tool.setuptools]
+packages = ["trainer_app", "krea2", "minimax_h3", "ideogram46_trainer", "ideogram46_trainer.gui"]
+
+[tool.setuptools.package-dir]
+trainer_app = "src/trainer_app"
+krea2 = "src/krea2"
+minimax_h3 = "src/minimax_h3"
+ideogram46_trainer = "ideogram4.6"
+
+[tool.setuptools.package-data]
+"minimax_h3" = ["assets/*", "assets/*/*.json"]
+"ideogram46_trainer" = ["assets/*.json"]
+"trainer_app" = ["web/*", "*.svg", "brand/*.svg", "brand/*.png", "brand/*.ico", "brand/*.ttf", "brand/*.txt"]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torchvision = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32'" }]
+torch = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32'" }]
